@@ -28,8 +28,8 @@ func WriteCombined(salt, encryptedZipdata []byte, wr io.Writer) error {
 
 // ReadCombined reads the salt and encrypted zipdata from the reader
 func ReadCombined(r io.Reader) (salt, encryptedZipdata []byte, err error) {
-	salt = make([]byte, 0, 256)
-	if _, err := r.Read(salt); err != nil {
+	salt = make([]byte, 256)
+	if _, err := io.ReadFull(r, salt); err != nil {
 		return salt, nil, fmt.Errorf("Couldn't read the salt from the archive: %w", err)
 	}
 
@@ -42,7 +42,7 @@ func ReadCombined(r io.Reader) (salt, encryptedZipdata []byte, err error) {
 	return salt, encryptedZipdata, nil
 }
 
-// StoreFolder
+// StoreFolder encrypts and stores the folder to the target archive
 func StoreFolder(folderPath, targetArchive string, passphrase []byte) error {
 	salt, err := crypt.GenerateSalt()
 
@@ -83,6 +83,36 @@ func StoreFolder(folderPath, targetArchive string, passphrase []byte) error {
 	if err := fp.Close(); err != nil {
 		return fmt.Errorf("Store folder flush issue: %w", err)
 	}
+
+	return nil
+}
+
+func ExtractFolder(archivePath, targetFolder string, passphrase []byte) error {
+	r, err := os.Open(archivePath)
+
+	if err != nil {
+		return fmt.Errorf("Extract folder archive issue: %w", err)
+	}
+
+	defer r.Close()
+
+	salt, encdata, err := ReadCombined(r)
+
+	if err != nil {
+		return fmt.Errorf("Extract folder read issue: %w", err)
+	}
+
+	key := crypt.GenerateKey(passphrase, salt, 1_000_000)
+
+	decdata, err := crypt.DecryptData(encdata, key)
+
+	if err != nil {
+		return fmt.Errorf("Extract folder decryption issue: %w", err)
+	}
+
+	dataReader := bytes.NewReader(decdata)
+
+	archiv.UnarchiveReader(dataReader, int64(dataReader.Len()), targetFolder)
 
 	return nil
 }

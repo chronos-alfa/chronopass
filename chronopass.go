@@ -8,9 +8,14 @@ import (
 )
 
 func main() {
-	if err := combine.StoreFolder("./example", "stored.chpa", []byte("hello")); err != nil {
+	passphrase := []byte("hello")
+	if err := combine.StoreFolder("./example", "stored.chpa", passphrase); err != nil {
 		log.Fatalln(err)
 	}
 
-	fmt.Println("All done")
+	fmt.Println("Archive done")
+
+	if err := combine.ExtractFolder("stored.chpa", "targetLoc", passphrase); err != nil {
+		log.Fatalln(err)
+	}
 }

@@ -90,11 +90,13 @@ func extractFromReader(r *zip.Reader, targetLocation string) error {
 
 		defer fileReader.Close()
 
-		_, err = io.Copy(newfp, fileReader)
-		if err != nil {
+		if _, err := io.Copy(newfp, fileReader); err != nil {
 			return fmt.Errorf("Couldn't successfully write to the target file: %w", err)
 		}
 
+		if err := fileReader.Close(); err != nil {
+			return fmt.Errorf("Problem closing the file reader: %w", err)
+		}
 	}
 
 	return nil
