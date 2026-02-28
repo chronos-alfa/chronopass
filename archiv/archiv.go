@@ -51,6 +51,10 @@ func UnarchiveZip(zipFile string, targetLocation string) error {
 }
 
 func UnarchiveReader(ra io.ReaderAt, size int64, targetLocation string) error {
+	if err := os.MkdirAll(targetLocation, 0740); err != nil {
+		return fmt.Errorf("Couldn't create the target location for the reader: %w", err)
+	}
+
 	zipReader, err := zip.NewReader(ra, size)
 
 	if err != nil {

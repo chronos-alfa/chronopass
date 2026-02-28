@@ -87,6 +87,7 @@ func StoreFolder(folderPath, targetArchive string, passphrase []byte) error {
 	return nil
 }
 
+// ExtractFolder extracts the data from the archive to the target folder
 func ExtractFolder(archivePath, targetFolder string, passphrase []byte) error {
 	r, err := os.Open(archivePath)
 
@@ -112,7 +113,9 @@ func ExtractFolder(archivePath, targetFolder string, passphrase []byte) error {
 
 	dataReader := bytes.NewReader(decdata)
 
-	archiv.UnarchiveReader(dataReader, int64(dataReader.Len()), targetFolder)
+	if err := archiv.UnarchiveReader(dataReader, int64(dataReader.Len()), targetFolder); err != nil {
+		return fmt.Errorf("Error in the unarchive reader: %w", err)
+	}
 
 	return nil
 }

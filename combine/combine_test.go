@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/hex"
-	"fmt"
 	"testing"
 
 	"github.com/chronos-alfa/chronopass/combine"
@@ -15,7 +14,6 @@ func TestPackaging(t *testing.T) {
 	data := []byte("Sample data")
 
 	salt, err := crypt.GenerateSalt()
-	fmt.Println("A:", hex.EncodeToString(salt))
 
 	if err != nil {
 		t.Fatal(err)
@@ -30,7 +28,6 @@ func TestPackaging(t *testing.T) {
 	r := bufio.NewReader(&buffer)
 
 	extractedSalt, extractedData, err := combine.ReadCombined(r)
-	fmt.Println("B:", hex.EncodeToString(extractedSalt))
 
 	if err != nil {
 		t.Fatal(err)
