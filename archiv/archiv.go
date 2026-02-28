@@ -1,3 +1,6 @@
+/*
+Package used for archiving and un-archiving folders using zip.
+*/
 package archiv
 
 import (

@@ -1,3 +1,6 @@
+/*
+Crypt package can do basic encryption/decryption with AES and uses GCM
+*/
 package crypt
 
 import (
