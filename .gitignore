@@ -36,3 +36,6 @@ go.work.sum
 example/
 targetLoc/
 *.zip
+
+# chronopass archive extension
+*.chpa

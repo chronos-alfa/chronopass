@@ -1,31 +1,16 @@
 package main
 
 import (
+	"fmt"
 	"log"
-	"os"
 
-	"github.com/chronos-alfa/chronopass/archiv"
+	"github.com/chronos-alfa/chronopass/combine"
 )
 
 func main() {
-
-	fp, err := os.Create("myexample.zip")
-
-	if err != nil {
+	if err := combine.StoreFolder("./example", "stored.chpa", []byte("hello")); err != nil {
 		log.Fatalln(err)
 	}
 
-	defer fp.Close()
-
-	if err := archiv.ArchiveFolder("example", fp); err != nil {
-		log.Fatalln(err)
-	}
-
-	if err := fp.Close(); err != nil {
-		log.Fatalln(err)
-	}
-
-	if err := archiv.UnarchiveZip("myexample.zip", "./targetLoc"); err != nil {
-		log.Fatalln(err)
-	}
+	fmt.Println("All done")
 }
