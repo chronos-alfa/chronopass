@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/go-crypt/x/argon2"
+	"golang.org/x/crypto/argon2"
 )
 
 // GenerateSalt generates the salt for the encryption
