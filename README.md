@@ -34,10 +34,10 @@ chronopass extract -a myarchive.chpa -d target/directory/for/the/extraction
 
 ## Note
 
-Chronopass uses AES256 in the background for encryption and decryption.
-
-`ZIP` compression is used as part of the process of creating the archive.
+- Chronopass uses AES256 in the background for encryption and decryption.
+- `ZIP` compression is used as part of the process of creating the archive.
+- `Argon2` is used for key derivation
 
 ## Disclaimer
 
-If you forget the passphrase, there is no power in the word that can get your data back! Use with caution.
+If you forget the passphrase, there is no power in the world that can get your data back! Use with caution.

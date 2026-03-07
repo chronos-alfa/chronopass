@@ -7,10 +7,10 @@ import (
 	"crypto/aes"
 	"crypto/cipher"
 	"crypto/rand"
-	"crypto/sha256"
 	"fmt"
 	"io"
-	"slices"
+
+	"golang.org/x/crypto/argon2"
 )
 
 // GenerateSalt generates the salt for the encryption
@@ -27,15 +27,7 @@ func GenerateSalt() ([]byte, error) {
 
 // GenerateKey generates the encryption key from the passphrase and salt
 func GenerateKey(passphrase []byte, salt []byte, rounds int) []byte {
-	data := slices.Concat(passphrase, salt)
-	hashedData := sha256.Sum256(data)
-
-	for range rounds {
-		combined := slices.Concat(hashedData[:], salt)
-		hashedData = sha256.Sum256(combined)
-	}
-
-	return hashedData[:]
+	return argon2.IDKey(passphrase, salt, 1, 64*1024, 4, 32)
 }
 
 // EncryptData encrypts the data with the specified key
